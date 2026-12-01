@@ -1,31 +1,31 @@
-// Adapted from the product module; see docs/PROVENANCE.md.
+// Adapted from the Atelier 3D product module. Labels translated to English.
 export const commands = [
-  ["save", "Guardar", "Proyecto", "Ctrl+S"],
-  ["undo", "Deshacer", "Proyecto", "Ctrl+Z"],
-  ["redo", "Rehacer", "Proyecto", "Ctrl+Y"],
-  ["duplicate", "Duplicar selección", "Edición", "Ctrl+D"],
-  ["delete", "Eliminar selección", "Edición", "Delete"],
-  ["rename", "Renombrar selección", "Edición", "F2"],
-  ["select", "Seleccionar", "Edición", "Q"],
-  ["move", "Mover pieza", "Edición", "M"],
-  ["rotate", "Girar pieza", "Edición", "R"],
-  ["scale", "Tamaño de pieza", "Edición", "E"],
-  ["frame", "Centrar selección", "Cámara", "F"],
-  ["fit", "Encuadrar todo", "Cámara", "0"],
-  ["zoomIn", "Acercar", "Cámara", "+"],
-  ["zoomOut", "Alejar", "Cámara", "-"],
-  ["top", "Planta", "Cámara", "7"],
-  ["front", "Vista frontal", "Cámara", "1"],
-  ["perspective", "Perspectiva", "Cámara", "3"],
-  ["walk", "Entrar / salir de Recorrer", "Cámara", "V"],
-  ["library", "Mostrar biblioteca", "Interfaz", "B"],
-  ["focus", "Concentración", "Interfaz", "Shift+F"],
-  ["help", "Ayuda y atajos", "Interfaz", "F1"],
-  ["palette", "Buscar acciones", "Interfaz", "Ctrl+K"],
+  ["save", "Save", "Project", "Ctrl+S"],
+  ["undo", "Undo", "Project", "Ctrl+Z"],
+  ["redo", "Redo", "Project", "Ctrl+Y"],
+  ["duplicate", "Duplicate selection", "Edit", "Ctrl+D"],
+  ["delete", "Delete selection", "Edit", "Delete"],
+  ["rename", "Rename selection", "Edit", "F2"],
+  ["select", "Select", "Edit", "Q"],
+  ["move", "Move item", "Edit", "M"],
+  ["rotate", "Rotate item", "Edit", "R"],
+  ["scale", "Scale item", "Edit", "E"],
+  ["frame", "Frame selection", "Camera", "F"],
+  ["fit", "Frame all", "Camera", "0"],
+  ["zoomIn", "Zoom in", "Camera", "+"],
+  ["zoomOut", "Zoom out", "Camera", "-"],
+  ["top", "Top view", "Camera", "7"],
+  ["front", "Front view", "Camera", "1"],
+  ["perspective", "Perspective", "Camera", "3"],
+  ["walk", "Toggle walk mode", "Camera", "V"],
+  ["library", "Show library", "Interface", "B"],
+  ["focus", "Focus mode", "Interface", "Shift+F"],
+  ["help", "Help and shortcuts", "Interface", "F1"],
+  ["palette", "Search actions", "Interface", "Ctrl+K"],
   [
     "hierarchy",
-    "Mostrar u ocultar el árbol",
-    "Interfaz",
+    "Toggle hierarchy",
+    "Interface",
     "Ctrl+B",
   ],
 ]         ;
@@ -65,7 +65,7 @@ export function bindingError(
   chord        ,
   bindings          ,
 )                {
-  if (!chord) return "Pulsa una tecla con sus modificadores.";
+  if (!chord) return "Press a key with its modifiers.";
   if (
     [
       "Escape",
@@ -86,7 +86,7 @@ export function bindingError(
     ].includes(chord) ||
     /Arrow|PageUp|PageDown|Tab/.test(chord)
   )
-    return "Combinación reservada para navegación, texto o cancelación.";
+    return "Reserved for navigation, text input or cancel.";
   if (
     [
       "Alt+F4",
@@ -102,9 +102,9 @@ export function bindingError(
       "F12",
     ].includes(chord)
   )
-    return "Esta combinación pertenece al sistema o al navegador.";
+    return "Owned by the OS or the browser.";
   const conflict = commands.find(
     ([other]) => other !== id && bindings[other] === chord,
   );
-  return conflict ? `Ya se usa para «${conflict[1]}».` : null;
+  return conflict ? `Already used by "${conflict[1]}".` : null;
 }
