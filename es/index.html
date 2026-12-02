@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+  <title>Atelier 3D · Estudio de interiorismo para Windows</title>
+  <meta name="description" content="Diseña estancias, compara propuestas de materiales y entrega planos a escala, imágenes y memorias. Descubre la versión preliminar 1.3 de Atelier 3D y la estable 1.0 para Windows.">
+  <link rel="canonical" href="https://calinrus-dev.github.io/atelier-3d-showcase/es/">
+  <link rel="alternate" hreflang="en" href="https://calinrus-dev.github.io/atelier-3d-showcase/">
+  <link rel="alternate" hreflang="es" href="https://calinrus-dev.github.io/atelier-3d-showcase/es/">
+  <link rel="alternate" hreflang="x-default" href="https://calinrus-dev.github.io/atelier-3d-showcase/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Atelier 3D · Estudio de interiorismo para Windows">
+  <meta property="og:description" content="Diseña estancias, compara propuestas de materiales y entrega planos a escala, imágenes y memorias. Descubre la versión preliminar 1.3 de Atelier 3D y la estable 1.0 para Windows.">
+  <meta property="og:url" content="https://calinrus-dev.github.io/atelier-3d-showcase/es/">
+  <meta property="og:image" content="https://calinrus-dev.github.io/atelier-3d-showcase/assets/serena-interior.png">
+  <meta property="og:image:alt" content="Salón Serena de muestra con suelo de roble, asientos de lino y una mesa baja redonda.">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../demo/showcase.css">
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="./">Atelier <span>3D</span></a>
+    <nav aria-label="Navegación principal"><a href="#studio">Estudio</a><a href="#downloads">Descargas</a><a href="../demo/">Demo de atajos</a><a class="language" lang="en" hreflang="en" href="../">English</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="headline">
+      <div class="hero-copy"><p class="edition">Windows x64 · 1.3 preliminar</p><h1 id="headline">Un estudio de interiorismo para Windows.</h1><p class="lead">Modela la estancia, compara acabados con el cliente y entrega los planos, el presupuesto y la memoria desde el mismo proyecto.</p>
+        <div class="actions"><a class="primary" href="https://github.com/calinrus-dev/atelier-3d-showcase/releases/download/v1.3.0/Atelier-3D-1.3.0-Windows-x64-setup.exe">Descargar 1.3 preliminar <span aria-hidden="true">↓</span></a><a href="https://github.com/calinrus-dev/atelier-3d-showcase/releases/tag/v1.0.0">Versión estable 1.0</a></div>
+      </div>
+      <figure class="hero-image"><img src="../assets/serena-interior.png" width="980" height="719" alt="Salón Serena de muestra con suelo de roble, asientos de lino y una mesa baja redonda." fetchpriority="high"><figcaption><strong>Salón Serena</strong><span>Parqué de roble y lino natural</span></figcaption></figure>
+    </section>
+    <section class="studio wrap" id="studio" aria-labelledby="studio-head">
+      <h2 id="studio-head">Dentro del estudio</h2>
+      <article class="editor-row"><div><h3>Dibuja y acota</h3><p>Abre modelos IFC, edita puertas y ventanas y vincula cotas al mobiliario o a la arquitectura. Al mover la geometría, la cota se actualiza también en el plano PDF a escala.</p><p>Estudia la luz en la estancia según la ubicación, la fecha, la hora y la orientación del proyecto.</p><a href="../assets/serena-studio.png">Abrir el editor a tamaño completo <span aria-hidden="true">↗</span></a></div>
+        <img loading="lazy" src="../assets/serena-studio.png" width="1456" height="940" alt="Editor de Atelier 3D con el modelo del Salón Serena, su árbol de estancias y el inspector de propiedades."></article>
+      <div class="details-grid">
+        <article><h3>Compara propuestas de acabados</h3><p>En el Salón Serena de muestra, cambiar de lino natural a terciopelo verde lleva el presupuesto del sofá de 1.450 a 1.720 €. El cliente puede devolver su elección y el estudio puede exportar las cantidades y el presupuesto elegidos.</p><a class="sample-image" href="../assets/serena-proposals.png"><img loading="lazy" src="../assets/serena-proposals.png" width="702" height="295" alt="Comparativa del ejemplo Serena con lino natural por 1.450 €, terciopelo verde por 1.720 € y una diferencia de 270 €."></a></article>
+        <article><h3>Redacta la memoria del proyecto</h3><p>Guarda especificaciones de acabados, encargos o notas de visita en el cuaderno. Personaliza el estudio, el destinatario y el papel, y exporta a Word o PDF. El cuaderno queda fuera del recorrido publicado.</p><a class="sample-image" href="../assets/serena-notebook.png"><img loading="lazy" src="../assets/serena-notebook.png" width="760" height="782" alt="Cuaderno de muestra con las especificaciones del suelo y la tapicería, ajustes de presentación y exportación PDF y Word."></a></article>
+      </div>
+      <article class="photo-row"><h3>Fotografía HD</h3><div><p>Refina la imagen de forma progresiva y cambia la resolución de salida reutilizando la escena preparada. El muestreo estándar viene seleccionado. El guiado de trayectorias por cascadas de radiancia es opcional y experimental.</p><details><summary>Ver las mediciones de render</summary><p>En Intel Iris Xe, el modo guiado produjo un mayor error RGB lineal mediano en las dos estancias al medir ambos métodos durante diez segundos. Cada comparación usó tres semillas emparejadas, 80 × 80 píxeles y una referencia de 4.096 muestras.</p>
+        <table><caption>RMSE RGB lineal mediano a 10 segundos (un valor menor indica menos error)</caption><thead><tr><th scope="col">Estancia de prueba</th><th scope="col">Estándar</th><th scope="col">Guiado</th></tr></thead><tbody><tr><th scope="row">Luminaria oculta</th><td>0,05305</td><td>0,05456</td></tr><tr><th scope="row">Ventana lateral y cielo HDR</th><td>0,006582</td><td>0,011338</td></tr></tbody></table>
+      </details></div></article>
+    </section>
+    <section class="downloads" id="downloads" aria-labelledby="download-head"><div class="wrap download-grid">
+      <div><h2 id="download-head">Descargar Atelier 3D</h2><p>La versión 1.3 es preliminar para Windows x64. La 1.0 sigue siendo la versión estable. La aplicación comercial requiere licencia.</p><a class="primary" href="https://github.com/calinrus-dev/atelier-3d-showcase/releases/download/v1.3.0/Atelier-3D-1.3.0-Windows-x64-setup.exe">Instalador 1.3 preliminar <span aria-hidden="true">↓</span></a><div class="file-links"><a href="https://github.com/calinrus-dev/atelier-3d-showcase/releases/tag/v1.3.0">Notas de la versión 1.3</a><a href="https://github.com/calinrus-dev/atelier-3d-showcase/releases/download/v1.3.0/SHA256SUMS.txt">Sumas de verificación SHA-256</a><a href="https://github.com/calinrus-dev/atelier-3d-showcase/releases/tag/v1.0.0">Instalador estable 1.0</a></div></div>
+      <div><h3>Agente de proyecto opcional</h3><p>Conecta un proveedor de modelos o un servidor MCP. Revisa las ediciones propuestas antes de aplicarlas. Los importes y los textos del cuaderno requieren autorización para cada envío.</p><div class="file-links"><a href="https://github.com/calinrus-dev/atelier-3d-showcase/releases/download/v1.3.0/atelier-agent.exe">Ejecutable del agente</a><a href="https://github.com/calinrus-dev/atelier-3d-showcase/releases/download/v1.3.0/atelier-agent.cdx.json">Inventario del agente (CycloneDX)</a></div><h3>Solicitar licencia de evaluación</h3><p>Instala la aplicación, abre la pantalla de activación y comparte el código de máquina en privado al solicitar la evaluación.</p><a href="https://www.linkedin.com/in/calinrus-dev/">LinkedIn · Calin Rus ↗</a></div>
+    </div></section>
+    <section class="sample wrap" id="shortcuts"><div><h2>Muestra de atajos de teclado</h2><p>Prueba el mapa de atajos en el navegador. Inspecciona un evento de teclado, asigna una acción y comprueba los conflictos entre teclas.</p></div><a href="../demo/">Abrir demo en inglés <span aria-hidden="true">↗</span></a></section>
+  </main>
+  <footer class="wrap"><span>Atelier 3D · Calin Rus</span><nav aria-label="Pie de página"><a href="https://github.com/calinrus-dev/atelier-3d-showcase">Repositorio público</a><a href="https://github.com/calinrus-dev/portfolio">Portfolio</a></nav></footer>
+</body>
+</html>

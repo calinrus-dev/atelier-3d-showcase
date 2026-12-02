@@ -1,37 +1,38 @@
 # Atelier 3D
 
-Desktop 3D interior design studio: scene editing, PBR materials, lighting,
-walkthroughs, and delivery as images, 1080p video, vector PDF floor plans to
-scale and CSV measurements.
+Atelier 3D is a licensed Windows x64 desktop studio for interior design. Edit rooms and finishes, compare costs with a client, and deliver scaled vector floor plans, quantities, images, 1080p video and project reports.
 
-**Tauri · Rust · React · TypeScript · WebGL** · v1.0, Windows x64. Closed
-source, licensed.
+[Explore the studio in English](https://calinrus-dev.github.io/atelier-3d-showcase/) · [Ver el estudio en español](https://calinrus-dev.github.io/atelier-3d-showcase/es/) · [Try the keyboard demo](https://calinrus-dev.github.io/atelier-3d-showcase/demo/)
 
-**[Download v1.0 for Windows x64](https://github.com/calinrus-dev/atelier-3d-showcase/releases/tag/v1.0.0)**
-· Evaluation licenses and QA: [message me on LinkedIn](https://www.linkedin.com/in/calinrus-dev/)
-with your Windows version, CPU/GPU and the workflow you want to test.
+![Serena sample living room in Atelier 3D with oak parquet, linen seating and warm side lighting](assets/serena-interior.png)
 
-The installer is not Authenticode-signed; verify it against `SHA256SUMS.txt`
-(`Get-FileHash -Algorithm SHA256`).
+## Windows downloads
 
-![Atelier 3D editor: scene tree, viewport and properties](assets/editor.png)
+| Version | Windows x64 | Integrity |
+| --- | --- | --- |
+| [1.3.0 prerelease](https://github.com/calinrus-dev/atelier-3d-showcase/releases/tag/v1.3.0) | [Download the 1.3 installer](https://github.com/calinrus-dev/atelier-3d-showcase/releases/download/v1.3.0/Atelier-3D-1.3.0-Windows-x64-setup.exe) | [SHA256SUMS.txt for 1.3](https://github.com/calinrus-dev/atelier-3d-showcase/releases/download/v1.3.0/SHA256SUMS.txt) |
+| [1.0.0 stable](https://github.com/calinrus-dev/atelier-3d-showcase/releases/tag/v1.0.0) | [Download the 1.0 installer](https://github.com/calinrus-dev/atelier-3d-showcase/releases/download/v1.0.0/Atelier-3D-1.0.0-Windows-x64-setup.exe) | [SHA256SUMS.txt for 1.0](https://github.com/calinrus-dev/atelier-3d-showcase/releases/download/v1.0.0/SHA256SUMS.txt) |
 
-| | |
-|---|---|
-| ![Presentation mode](assets/presentation.png) | ![Studio render](assets/studio-render.png) |
-| Presentation mode | Render from a sample scene |
+The installers are distributed without an Authenticode signature. Use PowerShell `Get-FileHash -Algorithm SHA256 <downloaded-file>` to check a download against its release manifest. Install the app and open its activation screen. Request an evaluation license by private message with your machine code, Windows version, CPU/GPU and the workflow you want to test. [Contact Calin Rus on LinkedIn](https://www.linkedin.com/in/calinrus-dev/).
 
-## Public sample: shortcut map
+The optional 1.3 project agent connects a model provider or an MCP server. Review proposed edits before applying them. Budget figures and notebook text each require permission for the current message. [Agent executable](https://github.com/calinrus-dev/atelier-3d-showcase/releases/download/v1.3.0/atelier-agent.exe) · [Agent CycloneDX component inventory](https://github.com/calinrus-dev/atelier-3d-showcase/releases/download/v1.3.0/atelier-agent.cdx.json)
 
-The editor's shortcut module, extracted and runnable without the app: key
-normalization (Ctrl/⌘, numpad), aliases that only apply to default bindings,
-reserved navigation/browser chords and conflict detection.
+## Working in 1.3
 
-[Live demo](https://calinrus-dev.github.io/atelier-3d-showcase/) ·
-[`samples/shortcuts.js`](samples/shortcuts.js) ·
-[`test/shortcuts.test.mjs`](test/shortcuts.test.mjs)
+- **Measure and study the room.** Attach dimensions to model geometry, choose plan or 3D distance and carry the updated measurement into a scaled PDF plan. Set location, date, time and orientation for a solar study.
+- **Compare client proposals.** Inspect the changed line items and totals by room. In the Serena sample, a fabric choice takes the sofa estimate from €1,450 to €1,720. The client can return their choice for the studio to export the chosen quantities and budget.
+- **Write the handover documents.** Keep notes and finish schedules with the project. Set the studio, recipient, accent colour and page size, then export to Word or PDF. The published walkthrough excludes the notebook.
+- **Prepare HD photos.** Refine the image and reuse its prepared scene for a new output resolution. Standard light sampling is the default. Radiance-cascade path guiding is optional and experimental.
 
-[![Tests](https://github.com/calinrus-dev/atelier-3d-showcase/actions/workflows/verify.yml/badge.svg)](https://github.com/calinrus-dev/atelier-3d-showcase/actions/workflows/verify.yml)
+On Intel Iris Xe, median linear RGB error at ten seconds increased with path guiding in both test rooms. In the emitter room it went from 0.05305 to 0.05456. In the window-lit room it went from 0.006582 to 0.011338. Each test used three paired seeds, five bounces, 80 × 80 pixels and an independent 4,096-sample reference.
+
+[![Editor and room hierarchy in the Serena sample](assets/serena-studio.png)](assets/serena-studio.png)
+
+## Public shortcut sample
+
+The public JavaScript module demonstrates keyboard normalization for Ctrl, ⌘ and the numpad, aliases for default bindings, reserved chords and conflict detection. The commercial product source, engine and license issuer are private.
+
+[Shortcut module](samples/shortcuts.js) · [Tests](test/shortcuts.test.mjs) · [Continuous integration](https://github.com/calinrus-dev/atelier-3d-showcase/actions/workflows/verify.yml)
 
 ```sh
 node --test test/*.test.mjs
@@ -39,12 +40,8 @@ node --test test/*.test.mjs
 
 ## Design notes
 
-- **Tauri + WebView renderer** instead of bundling Chromium. Cost: testing
-  WebView differences and the UI ↔ native boundary.
-- **Dense layout**: scene, tree and properties next to the work; relies on
-  focus order and shortcuts rather than more buttons.
-- **Deliverables outside the viewer**: PDF and CSV force units, scale and
-  traceability to survive export.
+- Tauri hosts the React and TypeScript editor in the system WebView. The Rust desktop boundary and WebGL renderer are tested together across editor workflows.
+- The scene, project tree and selected object's properties sit side by side. Keyboard shortcuts and focus order support precise work in this dense layout.
+- Scaled PDF plans and CSV quantities carry units and project context into the documents delivered outside the viewer.
 
-The sample proves the shortcut logic only, not 3D performance, licensing or
-exports. Product source, engine and keys are private.
+[![Public showcase tests](https://github.com/calinrus-dev/atelier-3d-showcase/actions/workflows/verify.yml/badge.svg)](https://github.com/calinrus-dev/atelier-3d-showcase/actions/workflows/verify.yml)

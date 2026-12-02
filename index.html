@@ -1,2 +1,56 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'"><title>Atelier 3D shortcut map · Calin Rus</title><meta name="description" content="Runnable sample from Atelier 3D: shortcut normalization, aliases and conflict detection."><link rel="stylesheet" href="demo/style.css"></head><body><main><nav><a href="https://github.com/calinrus-dev/atelier-3d-showcase">Source</a><a href="https://github.com/calinrus-dev/atelier-3d-showcase/actions/workflows/verify.yml">CI</a><a href="https://github.com/calinrus-dev/portfolio">Portfolio</a></nav><p class="eyebrow">Atelier 3D / extracted component</p><h1>Shortcut map</h1><p class="lead">The editor's real shortcut map: key normalization, aliases, reserved chords and conflict detection.</p><div class="grid"><section class="panel"><h2>Assign an action</h2><label for="command">Action</label><select id="command"></select><label for="chord">Proposed chord</label><input id="chord" value="Ctrl+Z" spellcheck="false" aria-describedby="hint"><p id="hint" class="meta">Try Ctrl+S, Ctrl+Z, Tab or Alt+F4.</p><button id="check">Validate</button><p id="result" class="status" role="status"></p></section><section class="panel"><h2>Inspect the event</h2><button id="capture">Focus here and press a key</button><p class="meta">Only captures inside this button. Browser-reserved chords may never reach the page.</p><pre id="event" class="status" role="status">Waiting for a key.</pre><p>Ctrl and ⌘ normalize to the same chord. Aliases stop applying once an action is rebound.</p></section></div><details><summary>Full action map</summary><div id="map"></div></details><footer>Runs locally in your browser. No network calls.</footer></main><script type="module" src="demo/app.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+  <title>Atelier 3D · Interior design studio for Windows</title>
+  <meta name="description" content="Plan rooms, compare material proposals and deliver scaled floor plans, images and project reports. Explore Atelier 3D 1.3 preview for Windows and the stable 1.0 release.">
+  <link rel="canonical" href="https://calinrus-dev.github.io/atelier-3d-showcase/">
+  <link rel="alternate" hreflang="en" href="https://calinrus-dev.github.io/atelier-3d-showcase/">
+  <link rel="alternate" hreflang="es" href="https://calinrus-dev.github.io/atelier-3d-showcase/es/">
+  <link rel="alternate" hreflang="x-default" href="https://calinrus-dev.github.io/atelier-3d-showcase/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Atelier 3D · Interior design studio for Windows">
+  <meta property="og:description" content="Plan rooms, compare material proposals and deliver scaled floor plans, images and project reports. Explore Atelier 3D 1.3 preview for Windows and the stable 1.0 release.">
+  <meta property="og:url" content="https://calinrus-dev.github.io/atelier-3d-showcase/">
+  <meta property="og:image" content="https://calinrus-dev.github.io/atelier-3d-showcase/assets/serena-interior.png">
+  <meta property="og:image:alt" content="Serena sample living room with an oak floor, linen seating and a round coffee table.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="demo/showcase.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="./">Atelier <span>3D</span></a>
+    <nav aria-label="Main navigation"><a href="#studio">Studio</a><a href="#downloads">Downloads</a><a href="demo/">Keyboard demo</a><a class="language" lang="es" hreflang="es" href="es/">Español</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="headline">
+      <div class="hero-copy"><p class="edition">Windows x64 · 1.3 preview</p><h1 id="headline">An interior design studio for Windows.</h1><p class="lead">Model a room, compare finishes with your client and deliver the drawings, costs and documents from the same project.</p>
+        <div class="actions"><a class="primary" href="https://github.com/calinrus-dev/atelier-3d-showcase/releases/download/v1.3.0/Atelier-3D-1.3.0-Windows-x64-setup.exe">Download 1.3 preview <span aria-hidden="true">↓</span></a><a href="https://github.com/calinrus-dev/atelier-3d-showcase/releases/tag/v1.0.0">Stable release 1.0</a></div>
+      </div>
+      <figure class="hero-image"><img src="assets/serena-interior.png" width="980" height="719" alt="Serena sample living room with an oak floor, linen seating and a round coffee table." fetchpriority="high"><figcaption><strong>Serena living room</strong><span>Oak parquet and natural linen</span></figcaption></figure>
+    </section>
+    <section class="studio wrap" id="studio" aria-labelledby="studio-head">
+      <h2 id="studio-head">Inside the studio</h2>
+      <article class="editor-row"><div><h3>Plan and measure</h3><p>Open IFC models, edit doors and windows, and anchor a dimension to furniture or architecture. When the geometry moves, the measurement follows it into the scaled PDF plan.</p><p>Set the sun by location, date, time and orientation to study the light in a room.</p><a href="assets/serena-studio.png">Open full-size editor view <span aria-hidden="true">↗</span></a></div>
+        <img loading="lazy" src="assets/serena-studio.png" width="1456" height="940" alt="The Atelier 3D editor showing the Serena model, room hierarchy and property inspector."></article>
+      <div class="details-grid">
+        <article><h3>Compare material proposals</h3><p>In the Serena sample, choosing green velvet over natural linen changes the sofa estimate from €1,450 to €1,720. The client can return their choice, and the studio can export its quantities and budget.</p><a class="sample-image" href="assets/serena-proposals.png"><img loading="lazy" src="assets/serena-proposals.png" width="702" height="295" alt="Serena example comparing natural linen at €1,450 and green velvet at €1,720, a €270 difference."></a></article>
+        <article><h3>Write the project report</h3><p>Keep a finish schedule, brief or site note in the project notebook. Set the studio, recipient and paper format, then export to Word or PDF. The notebook stays outside the published walkthrough.</p><a class="sample-image" href="assets/serena-notebook.png"><img loading="lazy" src="assets/serena-notebook.png" width="760" height="782" alt="Project notebook containing a sample finish schedule with flooring and upholstery notes, document layout and PDF and Word export."></a></article>
+      </div>
+      <article class="photo-row"><h3>HD photography</h3><div><p>Refine the image progressively and change the export resolution while reusing the prepared scene. Standard sampling is the default. Radiance-cascade path guiding is experimental and optional.</p><details><summary>View the rendering measurements</summary><p>On Intel Iris Xe, the guided mode had higher median linear RGB error at the same ten-second limit in both test rooms. Each comparison used three paired seeds, 80 × 80 pixels and a 4,096-sample reference.</p>
+        <table><caption>Median linear RGB RMSE at 10 seconds, lower is better</caption><thead><tr><th scope="col">Test room</th><th scope="col">Standard</th><th scope="col">Guided</th></tr></thead><tbody><tr><th scope="row">Recessed emitter</th><td>0.05305</td><td>0.05456</td></tr><tr><th scope="row">Side window and HDR sky</th><td>0.006582</td><td>0.011338</td></tr></tbody></table>
+      </details></div></article>
+    </section>
+    <section class="downloads" id="downloads" aria-labelledby="download-head"><div class="wrap download-grid">
+      <div><h2 id="download-head">Download Atelier 3D</h2><p>Version 1.3 is a Windows x64 prerelease. Version 1.0 remains the stable release. The commercial desktop application requires a license.</p><a class="primary" href="https://github.com/calinrus-dev/atelier-3d-showcase/releases/download/v1.3.0/Atelier-3D-1.3.0-Windows-x64-setup.exe">1.3 preview installer <span aria-hidden="true">↓</span></a><div class="file-links"><a href="https://github.com/calinrus-dev/atelier-3d-showcase/releases/tag/v1.3.0">1.3 release notes</a><a href="https://github.com/calinrus-dev/atelier-3d-showcase/releases/download/v1.3.0/SHA256SUMS.txt">SHA-256 checksums</a><a href="https://github.com/calinrus-dev/atelier-3d-showcase/releases/tag/v1.0.0">1.0 stable installer</a></div></div>
+      <div><h3>Optional project agent</h3><p>Connect a model provider or an MCP server. Review proposed edits before applying them. Budget figures and notebook text each require permission for the current message.</p><div class="file-links"><a href="https://github.com/calinrus-dev/atelier-3d-showcase/releases/download/v1.3.0/atelier-agent.exe">Agent executable</a><a href="https://github.com/calinrus-dev/atelier-3d-showcase/releases/download/v1.3.0/atelier-agent.cdx.json">Agent component inventory (CycloneDX)</a></div><h3>Request an evaluation license</h3><p>Install the application, open activation and send your machine code privately when requesting an evaluation.</p><a href="https://www.linkedin.com/in/calinrus-dev/">LinkedIn · Calin Rus ↗</a></div>
+    </div></section>
+    <section class="sample wrap" id="shortcuts"><div><h2>Keyboard shortcut sample</h2><p>Try the extracted shortcut map in your browser. Inspect a key event, assign a command and check for binding conflicts.</p></div><a href="demo/">Open the keyboard demo <span aria-hidden="true">↗</span></a></section>
+  </main>
+  <footer class="wrap"><span>Atelier 3D · Calin Rus</span><nav aria-label="Footer"><a href="https://github.com/calinrus-dev/atelier-3d-showcase">Public repository</a><a href="https://github.com/calinrus-dev/portfolio">Portfolio</a></nav></footer>
+</body>
+</html>
