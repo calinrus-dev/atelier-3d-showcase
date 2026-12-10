@@ -2,7 +2,9 @@
 
 Atelier 3D is a licensed Windows x64 desktop studio for interior design. Edit rooms and finishes, compare costs with a client, and deliver scaled vector floor plans, quantities, images, 1080p video and project reports.
 
-[Explore the studio in English](https://calinrus-dev.github.io/atelier-3d-showcase/) · [Ver el estudio en español](https://calinrus-dev.github.io/atelier-3d-showcase/es/) · [Try the keyboard demo](https://calinrus-dev.github.io/atelier-3d-showcase/demo/)
+[![Public showcase tests](https://github.com/calinrus-dev/atelier-3d-showcase/actions/workflows/verify.yml/badge.svg)](https://github.com/calinrus-dev/atelier-3d-showcase/actions/workflows/verify.yml) [![Latest release](https://img.shields.io/github/v/release/calinrus-dev/atelier-3d-showcase?include_prereleases)](https://github.com/calinrus-dev/atelier-3d-showcase/releases) [![Public code: MIT](https://img.shields.io/badge/showcase%20code-MIT-blue.svg)](LICENSE)
+
+[Explore the studio in English](https://calinrus-dev.github.io/atelier-3d-showcase/) · [Ver el estudio en español](https://calinrus-dev.github.io/atelier-3d-showcase/es/) · [Try the keyboard demo](https://calinrus-dev.github.io/atelier-3d-showcase/demo/) · [Product page on calinrus.com](https://calinrus.com/en/products#atelier-3d)
 
 ![Serena sample living room in Atelier 3D with oak parquet, linen seating and warm side lighting](assets/serena-interior.png)
 
@@ -45,3 +47,7 @@ node --test test/*.test.mjs
 - Scaled PDF plans and CSV quantities carry units and project context into the documents delivered outside the viewer.
 
 [![Public showcase tests](https://github.com/calinrus-dev/atelier-3d-showcase/actions/workflows/verify.yml/badge.svg)](https://github.com/calinrus-dev/atelier-3d-showcase/actions/workflows/verify.yml)
+
+## License
+
+The public showcase site, interactive demo, `samples/shortcuts.js`, and test suite in this repository are licensed under [MIT](LICENSE). Compiled Windows desktop installers (`Atelier-3D-*-setup.exe`, `atelier-agent.exe`) and the private application source code remain commercial, all rights reserved.
